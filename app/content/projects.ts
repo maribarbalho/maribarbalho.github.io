@@ -41,9 +41,9 @@ export type Project = {
 const ORDER = [
   "logistics-performance-analytics",
   "finance-flow-analytics",
+  "analise-obesidade",
   "dashboard-vendas-power-bi",
   "operacoes-de-credito",
-  "analise-obesidade",
   // Ocultos temporariamente (em ajuste). Para voltar, é só descomentar:
   // "dashboard-rh",
   // "dashboard-vendas-streamlit",
