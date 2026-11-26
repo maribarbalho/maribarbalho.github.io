@@ -20,6 +20,8 @@ export type Project = {
   /** Captura de capa (chave da imagem) ou null quando ainda não há captura. */
   cover: string | null;
   links: { powerbi?: string; github?: string; demo?: string };
+  /** URL do relatório público para incorporar (iframe) na página do case. */
+  embed?: string;
   context?: string;
   questions?: string[];
   method?: string[];
@@ -221,30 +223,69 @@ const all: Project[] = [
   },
   {
     slug: "analise-obesidade",
-    title: "Fatores Associados à Obesidade",
+    title: "Obesidade em Dados",
     category: "Analytics · Saúde",
-    tools: ["Power BI"],
+    tools: ["Power BI", "Power Query (M)", "DAX", "PBIP / TMDL"],
     teaser:
-      "Análise de hábitos alimentares, estilo de vida e meio de transporte para apoiar decisões de uma equipe de saúde.",
-    cover: "obesidade-overview",
+      "Hábitos alimentares, estilo de vida e perfil de 2.111 respondentes: quais fatores aparecem associados aos níveis mais altos de obesidade.",
+    cover: "obesidade-visao-geral",
     links: {
       powerbi:
-        "https://app.powerbi.com/view?r=eyJrIjoiZTZjMmQ3NWEtY2IwZC00M2QyLWI0OGItMTczMTk0NTc2ZGNjIiwidCI6Ijg5NmI3ZjkyLTgyZDItNDc3Ny1hYTQwLThiNjEyZWY2MWJmNCJ9",
+        "https://app.powerbi.com/view?r=eyJrIjoiNDg4MmY5NzUtNzU3MS00NzQ2LTlhMzQtOGI5ZTU1OWQ0ZGI3IiwidCI6IjY1OWNlMmI4LTA3MTQtNDE5OC04YzM4LWRjOWI2MGFhYmI1NyJ9",
+      github: "https://github.com/maribarbalho/obesidade-em-dados",
     },
+    embed:
+      "https://app.powerbi.com/view?r=eyJrIjoiNDg4MmY5NzUtNzU3MS00NzQ2LTlhMzQtOGI5ZTU1OWQ0ZGI3IiwidCI6IjY1OWNlMmI4LTA3MTQtNDE5OC04YzM4LWRjOWI2MGFhYmI1NyJ9&pageName=72567a5c68bf28a91621",
     context:
-      "Painel que relaciona hábitos alimentares e comportamentais ao peso, para identificar pontos críticos de intervenção médica e educacional.",
-    insights: [
-      "Mais de 80% dos participantes não têm histórico familiar de obesidade, o que sugere forte influência dos hábitos de vida.",
-      "Quem consome alimentos calóricos com frequência apresenta peso maior.",
-      "A prática regular de atividade física está associada a menor peso médio.",
-      "Quem se locomove a pé ou de bicicleta apresentou peso médio até 16 kg menor do que quem usa carro ou moto.",
+      "Segunda versão do projeto da Fase 4 do Tech Challenge (FIAP), refeita de ponta a ponta. A pergunta central é quais fatores aparecem associados aos níveis mais altos de obesidade e com que grau de confiança dá para afirmar isso. A base pública da UCI (Palechor & De la Hoz Manotas, 2019) tem 2.111 registros e 17 variáveis, com idades de 14 a 61 anos; 77% dos registros são sintéticos (SMOTE) e as classes são balanceadas.",
+    questions: [
+      "Quem são os respondentes e como se distribuem entre os níveis de obesidade?",
+      "Quais hábitos alimentares e de estilo de vida aparecem com mais frequência entre os respondentes em obesidade?",
+      "Os hábitos pesam igual para todos, ou dependem do histórico familiar?",
+      "O que os dados sustentam, o que não sustentam e o que vale investigar a seguir?",
     ],
+    method: [
+      "Auditoria da primeira versão, com correção de duas afirmações que os dados não sustentavam.",
+      "Preparação no Power Query e uma tabela de respostas em formato longo, com dimensões de fator e nível, para comparar todos os fatores com a mesma lógica.",
+      "Métrica central: % em obesidade de cada categoria contra a linha de base, em pontos percentuais, e a amplitude entre categorias (só categorias com 30 ou mais respondentes).",
+      "Checagens de qualidade (rótulo × IMC consistente em 95,3% dos casos) e validação cruzada dos números entre a versão 1 e a versão 2.",
+      "103 medidas DAX, projeto em PBIP (TMDL/PBIR), sete páginas de tooltip, drill-through de perfil do nível e design system com paleta monocromática.",
+    ],
+    kpis: {
+      items: [
+        { value: "2.111", label: "Respondentes" },
+        { value: "46,0%", label: "Em obesidade (tipos I a III)" },
+        { value: "55,9% × 2,1%", label: "Obesidade com e sem histórico familiar" },
+        { value: "68,1%", label: "Histórico + calóricos + sem atividade física (n = 558)" },
+      ],
+      note: "Base pública com registros majoritariamente sintéticos e classes balanceadas por construção: os percentuais descrevem esta amostra e não representam a prevalência em uma população real.",
+    },
     shots: [
-      { key: "obesidade-overview", caption: "Overview" },
+      { key: "obesidade-visao-geral", caption: "Visão geral" },
       { key: "obesidade-habitos", caption: "Hábitos alimentares" },
-      { key: "obesidade-insights", caption: "Principais insights" },
+      { key: "obesidade-estilo", caption: "Estilo de vida" },
+      { key: "obesidade-combinados", caption: "Fatores combinados" },
+      { key: "obesidade-insights", caption: "Insights" },
     ],
-    pending: ["Origem dos dados", "Metodologia da análise"],
+    insights: [
+      "Histórico familiar é o fator que mais separa os grupos: 55,9% em obesidade com histórico contra 2,1% sem (amplitude de 53,8 p.p.). Ressalva: só 18% dos respondentes não têm histórico.",
+      "Consumo frequente de calóricos: 51,1% em obesidade, contra 7,8% sem esse hábito. Com histórico familiar, o hábito leva de 11,6% para 59,9%.",
+      "Atividade física tem o gradiente mais coerente: 53,8% (nenhuma), 45,9% (baixa), 41,1% (moderada) e 21,0% (alta).",
+      "Vários padrões contrariam o senso comum (lanchar frequentemente 3,3%, 4 ou mais refeições 6,0%, mais de 2 L de água 57,6%, vegetais sempre 54,2%). Hipóteses: causalidade reversa ou efeito da geração sintética.",
+      "O gênero muda o tipo de obesidade, não a proporção: 46% em ambos, mas o Tipo II é 99,3% masculino e o Tipo III, 99,7% feminino.",
+    ],
+    challenges: [
+      {
+        title: "Associação, não causalidade",
+        text: "Dados autodeclarados, transversais e majoritariamente sintéticos, sem variáveis clínicas. A leitura é descritiva: o painel mostra associações, não estima risco individual nem separa causa de consequência.",
+      },
+      {
+        title: "Grupos pequenos",
+        text: "Categorias com menos de 30 respondentes ficam ocultas ou em branco, e a base tem 113 respondentes com menos de 18 anos. Isso evita conclusões apoiadas em poucos casos.",
+      },
+    ],
+    disclaimer:
+      "Projeto desenvolvido para fins de estudo e portfólio com base pública (UCI). Os resultados não representam uma população real.",
   },
   {
     slug: "dashboard-vendas-streamlit",

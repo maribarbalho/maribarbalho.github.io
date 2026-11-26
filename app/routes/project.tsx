@@ -1,5 +1,6 @@
 import { useRef, type ReactNode } from "react";
 import { Link } from "react-router";
+import { DashboardEmbed } from "~/components/DashboardEmbed";
 import { ProjectCover } from "~/components/ProjectCover";
 import { shot } from "~/content/images";
 import { profile } from "~/content/profile";
@@ -176,13 +177,37 @@ function ProjectView({ project }: { project: Project }) {
 
         {/* Capa (compartilha a transição com o card da home) */}
         <div className="px-4 md:px-10">
-          <ProjectCover
-            project={project}
-            priority
-            sizes="(min-width: 768px) 92vw, 100vw"
-            transitionName={`cover-${project.slug}`}
-            className="aspect-[16/9] w-full border border-line"
-          />
+          {project.embed ? (
+            <>
+              <DashboardEmbed
+                project={{ ...project, embed: project.embed }}
+                className="aspect-[16/9] w-full border border-line"
+              />
+              <p className="mt-4 text-sm leading-relaxed text-fog">
+                O relatório roda aqui mesmo: navegue pelas páginas, use os filtros e, se quiser mais espaço, o botão de
+                tela cheia do Power BI.{" "}
+                <span className="md:hidden">No celular, a leitura fica melhor </span>
+                <a
+                  href={project.links.powerbi ?? project.embed}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="link-draw text-ice hover:text-white"
+                >
+                  <span className="md:hidden">em nova aba</span>
+                  <span className="hidden md:inline">Abrir em nova aba</span> ↗
+                  <span className="sr-only">(abre em nova aba)</span>
+                </a>
+              </p>
+            </>
+          ) : (
+            <ProjectCover
+              project={project}
+              priority
+              sizes="(min-width: 768px) 92vw, 100vw"
+              transitionName={`cover-${project.slug}`}
+              className="aspect-[16/9] w-full border border-line"
+            />
+          )}
           {project.disclaimer && (
             <p className="label-mono mt-4 normal-case tracking-normal text-fog">{project.disclaimer}</p>
           )}
