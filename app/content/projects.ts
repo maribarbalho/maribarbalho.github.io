@@ -32,6 +32,15 @@ export type Project = {
   shots?: Shot[];
   insights?: string[];
   challenges?: { title: string; text: string }[];
+  /** Extensão do case com um modelo de machine learning (repositório e app próprios). */
+  model?: {
+    title: string;
+    lead: string;
+    kpis: Kpi[];
+    findings: string[];
+    tools: string[];
+    links: { github: string; demo?: string };
+  };
   /** Blocos ainda sem documentação, exibidos como placeholder. */
   pending?: string[];
   disclaimer?: string;
@@ -230,7 +239,7 @@ const all: Project[] = [
     slug: "analise-obesidade",
     title: "Obesidade em Dados",
     category: "Analytics · Saúde",
-    tools: ["Power BI", "Power Query (M)", "DAX", "PBIP / TMDL"],
+    tools: ["Power BI", "Power Query (M)", "DAX", "PBIP / TMDL", "Python", "scikit-learn"],
     teaser:
       "Hábitos alimentares, estilo de vida e perfil de 2.111 respondentes: quais fatores aparecem associados aos níveis mais altos de obesidade.",
     cover: "obesidade-visao-geral",
@@ -289,6 +298,25 @@ const all: Project[] = [
         text: "Categorias com menos de 30 respondentes ficam ocultas ou em branco, e a base tem 113 respondentes com menos de 18 anos. Isso evita conclusões apoiadas em poucos casos.",
       },
     ],
+    model: {
+      title: "Modelo preditivo",
+      lead:
+        "O Random Forest da Fase 4 classificava os sete níveis com 83% de acurácia. A auditoria refez o modelo com validação correta e separou os 515 registros reais dos 1.596 sintéticos: a acurácia vem, sobretudo, da capacidade de reproduzir o gerador.",
+      kpis: [
+        { value: "83,2%", label: "Acurácia na base inteira (validação cruzada)" },
+        { value: "56,9%", label: "Acurácia só nos registros reais" },
+        { value: "55,7%", label: "Chute “peso normal” nos registros reais" },
+        { value: "0,94", label: "AUC de um detector de registro sintético" },
+      ],
+      findings: [
+        "O SMOTE era aplicado antes da validação cruzada, vazando pontos entre os folds. Agora roda dentro do pipeline, só no treino de cada fold.",
+        "Artefatos do gerador: Obesidade III tem 323 mulheres e 1 homem, e todos os seus registros sintéticos “sempre comem vegetais”. Sem gênero e vegetais, a acurácia cai nos sintéticos (91,7% → 87,5%) e quase não muda nos reais (56,9% → 56,3%).",
+        "Nos registros reais o modelo erra por no máximo um nível em 81,9% dos casos: capta a direção, não o nível exato.",
+        "Recomendação: coletar uma base real e maior antes de qualquer uso clínico e repetir a avaliação.",
+      ],
+      tools: ["Python", "scikit-learn", "imbalanced-learn", "XGBoost", "Streamlit", "Plotly", "pytest"],
+      links: { github: "https://github.com/maribarbalho/obesidade-modelo-preditivo" },
+    },
     disclaimer:
       "Projeto desenvolvido para fins de estudo e portfólio com base pública (UCI). Os resultados não representam uma população real.",
   },

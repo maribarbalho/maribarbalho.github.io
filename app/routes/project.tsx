@@ -281,6 +281,28 @@ function ProjectView({ project }: { project: Project }) {
             </Block>
           )}
 
+          {project.model && (
+            <Block title={project.model.title}>
+              <p className="max-w-[65ch] text-lg leading-relaxed text-mist md:text-xl">{project.model.lead}</p>
+              <dl className="mt-10 grid grid-cols-2 gap-x-6 gap-y-10 lg:grid-cols-4">
+                {project.model.kpis.map((k) => (
+                  <div key={k.label} className="flex flex-col-reverse border-t border-line pt-4">
+                    <dt className="mt-2 text-sm text-fog">{k.label}</dt>
+                    <dd className="font-mono text-[length:clamp(28px,3.2vw,44px)] leading-none text-white">{k.value}</dd>
+                  </div>
+                ))}
+              </dl>
+              <div className="mt-10">
+                <Bullets items={project.model.findings} />
+              </div>
+              <p className="mt-8 text-[15px] text-fog">{project.model.tools.join(" · ")}</p>
+              <div className="mt-4 flex flex-wrap gap-2">
+                {project.model.links.demo && <ExternalLink href={project.model.links.demo}>App do modelo</ExternalLink>}
+                <ExternalLink href={project.model.links.github}>Código do modelo</ExternalLink>
+              </div>
+            </Block>
+          )}
+
           {project.challenges && (
             <Block title="Desafios técnicos">
               <ol className="grid gap-8 md:grid-cols-3">
