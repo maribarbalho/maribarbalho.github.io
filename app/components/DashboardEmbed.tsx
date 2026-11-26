@@ -43,7 +43,9 @@ export function DashboardEmbed({ project, className = "" }: Props) {
             >
               ▶
             </span>
-            Explorar dashboard interativo
+            <span>
+              Explorar dashboard<span className="hidden sm:inline"> interativo</span>
+            </span>
           </button>
         </div>
       )}

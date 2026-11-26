@@ -20,8 +20,11 @@ export type Project = {
   /** Captura de capa (chave da imagem) ou null quando ainda não há captura. */
   cover: string | null;
   links: { powerbi?: string; github?: string; demo?: string };
-  /** URL do relatório público para incorporar (iframe) na página do case. */
-  embed?: string;
+  /**
+   * Relatório incorporado (iframe) na página do case. Por padrão usa links.powerbi;
+   * uma URL própria abre numa página específica; false desliga a incorporação.
+   */
+  embed?: string | false;
   context?: string;
   questions?: string[];
   method?: string[];
@@ -213,6 +216,8 @@ const all: Project[] = [
       powerbi:
         "https://app.powerbi.com/view?r=eyJrIjoiM2UyZjBiMjctYmUyMS00YmUyLTg0YWEtMjRlMTJiODU1YTFkIiwidCI6Ijg5NmI3ZjkyLTgyZDItNDc3Ny1hYTQwLThiNjEyZWY2MWJmNCJ9",
     },
+    // Sem incorporação: a capa do relatório mostra o logo da empresa (decisão pendente).
+    embed: false,
     method: [
       "Indicadores de valor emprestado, ticket médio, quantidade de empréstimos e lojas ativas.",
       "Evolução mensal de valor e quantidade, participação por linha de crédito (consignado, pessoal, cartão, adiantamento de IR) e ranking por filial.",

@@ -106,6 +106,9 @@ function ProjectView({ project }: { project: Project }) {
   const root = useRef<HTMLElement>(null);
   const { ready } = useIntro();
 
+  // Relatórios públicos do Power BI ("Publicar na Web") podem ser incorporados pelo próprio link.
+  const embed = project.embed === false ? undefined : (project.embed ?? project.links.powerbi);
+
   const gallery = (project.shots ?? []).filter((s) => s.key !== project.cover);
 
   useGSAP(
@@ -177,10 +180,10 @@ function ProjectView({ project }: { project: Project }) {
 
         {/* Capa (compartilha a transição com o card da home) */}
         <div className="px-4 md:px-10">
-          {project.embed ? (
+          {embed ? (
             <>
               <DashboardEmbed
-                project={{ ...project, embed: project.embed }}
+                project={{ ...project, embed }}
                 className="aspect-[16/9] w-full border border-line"
               />
               <p className="mt-4 text-sm leading-relaxed text-fog">
@@ -188,7 +191,7 @@ function ProjectView({ project }: { project: Project }) {
                 tela cheia do Power BI.{" "}
                 <span className="md:hidden">No celular, a leitura fica melhor </span>
                 <a
-                  href={project.links.powerbi ?? project.embed}
+                  href={project.links.powerbi ?? embed}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="link-draw text-ice hover:text-white"
