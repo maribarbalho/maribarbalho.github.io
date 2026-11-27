@@ -1,7 +1,7 @@
 import { useRef, type FocusEvent } from "react";
 import { Link } from "react-router";
 import { ProjectCover } from "~/components/ProjectCover";
-import { projects } from "~/content/projects";
+import { biProjects as projects } from "~/content/projects";
 import { PIN_PRIORITY, MQ, ScrollTrigger, gsap, useGSAP } from "~/lib/gsap";
 import { useIntro } from "~/lib/intro";
 import { scrollToTarget } from "~/lib/scroll";
@@ -123,7 +123,7 @@ export function Projects() {
           </div>
           <div data-head className="max-w-sm md:text-right">
             <p className="text-fog">
-              Estudos de caso em BI e Analytics: o problema, os dados, o método e o que os números mostram.
+              Estudos de caso em Power BI: o problema, os dados, o método e o que os números mostram.
             </p>
             <p className="label-mono mt-4 hidden md:block" aria-hidden="true">
               <span data-counter className="text-white">01</span> / {pad(projects.length)}

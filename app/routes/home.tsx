@@ -9,6 +9,7 @@ import { Contact } from "~/sections/Contact";
 import { Education } from "~/sections/Education";
 import { Experience } from "~/sections/Experience";
 import { Hero } from "~/sections/Hero";
+import { MoreProjects } from "~/sections/MoreProjects";
 import { Projects } from "~/sections/Projects";
 import type { Route } from "./+types/home";
 
@@ -68,6 +69,7 @@ export default function Home() {
       <Hero />
       <About />
       <Projects />
+      <MoreProjects />
       <Experience />
       <Education />
       <Contact />

@@ -170,7 +170,7 @@ function ProjectView({ project }: { project: Project }) {
                   <dd className="mt-3 flex flex-wrap gap-2">
                     {project.links.powerbi && <ExternalLink href={project.links.powerbi}>Power BI</ExternalLink>}
                     {project.links.github && <ExternalLink href={project.links.github}>GitHub</ExternalLink>}
-                    {project.links.demo && <ExternalLink href={project.links.demo}>Demo</ExternalLink>}
+                    {project.links.demo && <ExternalLink href={project.links.demo}>Ver online</ExternalLink>}
                   </dd>
                 </div>
               )}
@@ -257,7 +257,7 @@ function ProjectView({ project }: { project: Project }) {
           )}
 
           {gallery.length > 0 && (
-            <Block title="Telas do dashboard">
+            <Block title={(project.track ?? "bi") === "bi" ? "Telas do dashboard" : "Telas"}>
               <div className="grid gap-10">
                 {gallery.map((s) => (
                   <figure key={s.key}>

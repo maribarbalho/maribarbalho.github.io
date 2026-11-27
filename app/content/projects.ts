@@ -13,6 +13,13 @@ export type Project = {
   slug: string;
   title: string;
   category: string;
+  /**
+   * Trilha na home: "bi" (padrão) entra no carrossel de destaques; "data" e "ml"
+   * entram na seção "Além do BI".
+   */
+  track?: "bi" | "data" | "ml";
+  /** Formato da entrega, exibido como selo nos cards de "Além do BI". */
+  format?: string;
   year?: string;
   tools: string[];
   /** Frase curta para o card. */
@@ -53,6 +60,8 @@ const ORDER = [
   "analise-obesidade",
   "dashboard-vendas-power-bi",
   "operacoes-de-credito",
+  // Além do BI (track "data" ou "ml")
+  "pnad-covid-analytics",
   // Ocultos temporariamente (em ajuste). Para voltar, é só descomentar:
   // "dashboard-rh",
   // "dashboard-vendas-streamlit",
@@ -321,6 +330,71 @@ const all: Project[] = [
       "Projeto desenvolvido para fins de estudo e portfólio com base pública (UCI). Os resultados não representam uma população real.",
   },
   {
+    slug: "pnad-covid-analytics",
+    title: "Quem conseguiu se testar?",
+    category: "SQL & Analytics · Saúde pública",
+    track: "data",
+    format: "Data story interativa",
+    tools: ["SQL", "DuckDB", "Python", "Observable Plot", "pytest"],
+    teaser:
+      "Microdados da PNAD COVID-19 (IBGE) em um pipeline SQL com peso amostral e erro-padrão pelo desenho da amostra: testagem, grupo de risco e dependência do SUS.",
+    cover: "pnad-mapa",
+    links: {
+      demo: "https://maribarbalho.github.io/pnad-covid-analytics/",
+      github: "https://github.com/maribarbalho/pnad-covid-analytics",
+    },
+    embed: false,
+    context:
+      "Versão revisada do Tech Challenge da Fase 3 (FIAP). Um hospital quer se preparar para um novo surto e precisa saber quem adoece, quem procura atendimento, quem depende do SUS e quem ficou sem diagnóstico. A primeira versão contava entrevistas em SQL Server; esta refaz o pipeline em camadas SQL, aplica o peso amostral da pesquisa e valida os resultados contra os números publicados pelo IBGE.",
+    questions: [
+      "Quantas pessoas se testaram e quantas testaram positivo, mês a mês?",
+      "A testagem chegou igualmente a todos os perfis de escolaridade, renda, idade e território?",
+      "Quantas pessoas em grupo de risco dependem exclusivamente do SUS, e onde estão?",
+      "Como o comportamento de isolamento mudou entre julho e novembro de 2020?",
+    ],
+    method: [
+      "Ingestão automática de cinco meses de microdados do FTP do IBGE (jul. a nov./2020), com SHA-256 registrado.",
+      "Camadas SQL em DuckDB: staging (1,9 milhão de entrevistas tipadas), intermediate (indicadores 0/1 nulos fora do seu universo) e marts.",
+      "Estimativas ponderadas pelo peso amostral e erro-padrão por linearização de Taylor (estrato e UPA), calculados em SQL e testados contra uma implementação independente em NumPy.",
+      "Data story estática com Observable Plot no GitHub Pages: séries com intervalo de confiança, perfis, mapa em grade por UF e recomendações.",
+    ],
+    kpis: {
+      items: [
+        { value: "28,6 mi", label: "Já tinham feito teste até nov./2020 (13,5%)" },
+        { value: "28,2% × 10,0%", label: "Testados: superior completo × até fundamental incompleto" },
+        { value: "39,2 mi", label: "Em grupo de risco sem plano de saúde" },
+        { value: "23% → 11%", label: "Ficaram rigorosamente em casa, jul. → nov." },
+      ],
+      note: "Estimativas para a população brasileira, com intervalo de 95% de confiança na página. O total de testados (28,6 mi) e a positividade (22,7%) batem com os números divulgados pelo IBGE.",
+    },
+    shots: [
+      { key: "pnad-mapa", caption: "Mapa em grade por UF" },
+      { key: "pnad-acesso", caption: "Quem conseguiu se testar" },
+      { key: "pnad-testagem", caption: "Testagem e positividade" },
+    ],
+    insights: [
+      "A testagem mais que dobrou entre julho (6,3%) e novembro (13,5%), com a positividade estável entre 20,4% e 22,7% de quem fez teste.",
+      "O teste chegou primeiro a quem tinha escolaridade e plano: 28,2% dos adultos com superior completo contra 10,0% de quem não completou o fundamental; 22,2% com plano contra 10,2% sem.",
+      "O grupo de maior risco se testou menos: 10,9% das pessoas com 70 anos ou mais contra 19,5% das de 30 a 39 anos.",
+      "Entre 72% e 77% dos atendimentos por sintomas foram no SUS. No Maranhão, 91% do grupo de risco não tem plano; em números absolutos, São Paulo concentra 8,0 milhões de pessoas nessa situação.",
+    ],
+    challenges: [
+      {
+        title: "Contar entrevistas não é estimar",
+        text: "A amostra tem 29% das entrevistas no Sudeste, que concentra 42% da população. Sem peso, o grupo de risco sairia com 30,1% da população em vez de 26,9%, cerca de 6,7 milhões de pessoas a mais.",
+      },
+      {
+        title: "Dupla contagem no painel",
+        text: "A pesquisa reentrevista os mesmos domicílios todo mês. Somar meses empilhados, como na primeira versão, contava a mesma pessoa até quatro vezes. Agora cada estimativa é mensal.",
+      },
+      {
+        title: "Universo de cada pergunta",
+        text: "Perguntas como trabalho remoto só são feitas a parte dos ocupados. Definir o denominador errado levava a 75% em home office; com o universo correto, 8,9% de quem trabalhou (7,3 milhões de pessoas em novembro).",
+      },
+    ],
+    disclaimer: "Dados públicos do IBGE (PNAD COVID-19). Associações descritas não são relações de causa.",
+  },
+  {
     slug: "dashboard-vendas-streamlit",
     title: "Vendas via API",
     category: "Analytics · Python",
@@ -345,6 +419,10 @@ export const projects: Project[] = ORDER.map((slug) => {
   if (!p) throw new Error(`Projeto "${slug}" listado em ORDER não existe.`);
   return p;
 });
+
+/** Cases de BI (carrossel de destaques) e demais cases (seção "Além do BI"). */
+export const biProjects = projects.filter((p) => (p.track ?? "bi") === "bi");
+export const moreProjects = projects.filter((p) => (p.track ?? "bi") !== "bi");
 
 export const projectSlugs = projects.map((p) => p.slug);
 
