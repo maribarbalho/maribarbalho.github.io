@@ -325,7 +325,10 @@ const all: Project[] = [
         "Recomendação: coletar uma base real e maior antes de qualquer uso clínico e repetir a avaliação.",
       ],
       tools: ["Python", "scikit-learn", "imbalanced-learn", "XGBoost", "Streamlit", "Plotly", "pytest"],
-      links: { github: "https://github.com/maribarbalho/obesidade-modelo-preditivo" },
+      links: {
+        github: "https://github.com/maribarbalho/obesidade-modelo-preditivo",
+        demo: "https://obesidade-modelo-preditivo-26ngqvzumexehsfeqsbkjm.streamlit.app/",
+      },
     },
     disclaimer:
       "Projeto desenvolvido para fins de estudo e portfólio com base pública (UCI). Os resultados não representam uma população real.",
