@@ -63,6 +63,7 @@ const ORDER = [
   // Além do BI (track "data" ou "ml")
   "pnad-covid-analytics",
   "acidentes-rodovias-federais",
+  "match-candidatos-vagas",
   // Ocultos temporariamente (em ajuste). Para voltar, é só descomentar:
   // "dashboard-rh",
   // "dashboard-vendas-streamlit",
@@ -463,6 +464,70 @@ const all: Project[] = [
       },
     ],
     disclaimer: "Dados públicos da PRF. Associações descritas não são relações de causa.",
+  },
+  {
+    slug: "match-candidatos-vagas",
+    title: "Match candidato × vaga",
+    category: "Machine Learning · NLP · RH",
+    track: "ml",
+    format: "App no Hugging Face",
+    tools: ["Python", "scikit-learn", "sentence-transformers", "TF-IDF", "Gradio", "Hugging Face"],
+    teaser:
+      "Datathon da Decision: a similaridade entre currículo e vaga encontra os candidatos que os hunters escolhem (AUC 0,88), mas quase não indica quem será contratado (AUC 0,54).",
+    cover: "match-hero",
+    links: {
+      demo: "https://huggingface.co/spaces/marianabarbalho/match-candidatos-vagas",
+      github: "https://github.com/maribarbalho/match-candidatos-vagas",
+    },
+    embed: false,
+    context:
+      "Evolução do Datathon da pós em Data Analytics (FIAP). A Decision, bodyshop de TI, queria IA para acelerar o match entre candidatos e vagas. Em vez de assumir que a similaridade de texto resolve, testei onde ela ajuda, usando o histórico real de 53,8 mil prospecções: na busca de candidatos na base ou na escolha de quem será contratado.",
+    questions: [
+      "A similaridade entre vaga e currículo encontra, na base, os candidatos que os hunters escolheram?",
+      "Entre os escolhidos, ela indica quem foi contratado?",
+      "TF-IDF, embeddings em inglês, embeddings multilíngues ou um modelo supervisionado: qual funciona melhor?",
+      "Onde o funil de recrutamento perde mais candidatos?",
+    ],
+    method: [
+      "ETL dos três JSONs aninhados da Decision em tabelas, sem nomes, contatos, comentários de recrutadores ou remuneração.",
+      "Etapa de busca: prospectados contra uma amostra de 4 mil candidatos da base (AUC e recall no top 1%). Etapa de decisão: contratados contra não contratados dentro da mesma vaga (AUC, hit@3, MRR).",
+      "TF-IDF, all-MiniLM-L6-v2 (o modelo salvo no projeto original do grupo, só em inglês), paraphrase-multilingual-MiniLM-L12-v2 e HistGradientBoosting com GroupKFold por vaga; aleatório calculado analiticamente e intervalos por bootstrap.",
+      "App em Gradio no Hugging Face com os resultados e um teste de aderência; o modelo publicado usa vocabulário só das vagas, sem nomes de pessoas.",
+    ],
+    kpis: {
+      items: [
+        { value: "0,88", label: "AUC na busca: prospectado × candidato da base" },
+        { value: "28% × 1%", label: "Prospectados no top 1% da lista: TF-IDF × acaso" },
+        { value: "0,54", label: "AUC na decisão: contratado × não contratado (IC 0,51–0,57)" },
+        { value: "16,8", label: "Prospecções por contratação" },
+      ],
+      note: "Avaliação em 577 vagas com ao menos 5 prospects com currículo e um contratado (6.439 pares). Base anonimizada pela Decision; nenhum dado de candidato é publicado.",
+    },
+    shots: [
+      { key: "match-hero", caption: "Resultados principais" },
+      { key: "match-busca", caption: "Etapa de busca" },
+    ],
+    insights: [
+      "Na busca, o TF-IDF coloca 28% dos candidatos escolhidos pelos hunters no top 1% de uma lista com 4 mil candidatos da base: 28 vezes o acaso.",
+      "Na decisão, nenhum modelo separa bem o contratado dos demais prospectados. O melhor tem AUC de 0,54; embeddings e supervisionados ficam dentro da margem do acaso.",
+      "Termos técnicos exatos (SAP, ABAP, Java, AWS) pesam mais que o sentido geral do texto: o TF-IDF supera os embeddings nas vagas de TI.",
+      "Só 23% das vagas têm contratação registrada; vagas SAP convertem 2,7% das prospecções, contra 6,1% nas demais.",
+    ],
+    challenges: [
+      {
+        title: "Medir antes de recomendar",
+        text: "O app original do grupo recomendava vagas por similaridade sem avaliar se isso acertava. A avaliação mostrou onde a abordagem funciona (busca) e onde não funciona (decisão).",
+      },
+      {
+        title: "O modelo errado na pasta",
+        text: "O projeto do grupo guardava um modelo de embeddings só em inglês para textos em português. Comparei os dois na mesma avaliação; nenhum superou o TF-IDF.",
+      },
+      {
+        title: "Publicar sem expor pessoas",
+        text: "Mesmo anonimizada, a base tem nomes fictícios. O vocabulário publicado foi aprendido só com as vagas, e todo termo com nome de pessoa foi removido, mantendo o desempenho (AUC 0,880 × 0,884).",
+      },
+    ],
+    disclaimer: "Base do Datathon FIAP, anonimizada pela Decision. Aderência de texto é apoio à triagem, não decisão de contratação.",
   },
   {
     slug: "dashboard-vendas-streamlit",
