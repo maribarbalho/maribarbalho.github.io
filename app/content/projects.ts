@@ -62,6 +62,7 @@ const ORDER = [
   "operacoes-de-credito",
   // Além do BI (track "data" ou "ml")
   "pnad-covid-analytics",
+  "acidentes-rodovias-federais",
   // Ocultos temporariamente (em ajuste). Para voltar, é só descomentar:
   // "dashboard-rh",
   // "dashboard-vendas-streamlit",
@@ -393,6 +394,72 @@ const all: Project[] = [
       },
     ],
     disclaimer: "Dados públicos do IBGE (PNAD COVID-19). Associações descritas não são relações de causa.",
+  },
+  {
+    slug: "acidentes-rodovias-federais",
+    title: "Onde se morre nas rodovias federais",
+    category: "Engenharia de Dados · Mobilidade",
+    track: "data",
+    format: "Mapa interativo",
+    tools: ["Polars", "PySpark", "Databricks", "Delta Lake", "Python", "Observable Plot"],
+    teaser:
+      "632,7 mil acidentes da PRF (2017–2025) em um pipeline medalhão que roda em Polars e no Databricks com os mesmos números: trechos críticos, causas mais letais e quem morre.",
+    cover: "rodovias-mapa",
+    links: {
+      demo: "https://maribarbalho.github.io/acidentes-rodovias-federais/",
+      github: "https://github.com/maribarbalho/acidentes-rodovias-federais",
+    },
+    embed: false,
+    context:
+      "Evolução de um exercício de Polars do curso de Big Data (Senai). Os boletins de acidentes da Polícia Rodoviária Federal são públicos, mas chegam em CSVs anuais com encoding antigo, decimal com vírgula e um arquivo de pessoas que repete cada vítima para cada causa. O objetivo foi montar um pipeline confiável e apontar onde, quando e por que os acidentes matam, para priorizar intervenções.",
+    questions: [
+      "A letalidade dos acidentes nas rodovias federais está caindo ou subindo?",
+      "Quais trechos de 10 km concentram mais mortes?",
+      "Quais causas são frequentes e quais são letais?",
+      "Em que condições (horário, tipo de pista, área) o risco de morte é maior, e quem são as vítimas?",
+    ],
+    method: [
+      "Ingestão automática de 18 arquivos da PRF (ocorrências e pessoas, 2017 a 2025), com SHA-256 registrado.",
+      "Pipeline medalhão: bronze (CSV como publicado), silver (tipos, padronização, flags de qualidade, uma linha por pessoa) e gold (agregados para a página).",
+      "Mesmo desenho em Polars, localmente, e em PySpark no Databricks (serverless, Unity Catalog, tabelas Delta); os cinco totais de controle são idênticos nas duas engines.",
+      "Página estática com Observable Plot: mapa da malha federal desenhado pelos acidentes, trechos críticos, frequência × letalidade por causa, hora × dia e perfil das vítimas.",
+    ],
+    kpis: {
+      items: [
+        { value: "50,8 mil", label: "Mortos de 2017 a 2025" },
+        { value: "7,0 → 8,3", label: "Mortos a cada 100 acidentes, 2017 → 2025" },
+        { value: "11,9 × 5,2", label: "Letalidade em pista simples × dupla" },
+        { value: "32%", label: "Dos óbitos de 2021–2025 eram de motociclistas" },
+      ],
+      note: "Óbitos registrados nos boletins da PRF, apenas em rodovias federais. Análises por causa e condição usam 2021 a 2025, período em que a lista de causas da PRF é estável.",
+    },
+    shots: [
+      { key: "rodovias-mapa", caption: "Mapa e trechos críticos" },
+      { key: "rodovias-causas", caption: "Frequência × letalidade por causa" },
+      { key: "rodovias-contexto", caption: "Condições e hora × dia" },
+      { key: "rodovias-metodo", caption: "Pipeline e reconciliação Polars × Databricks" },
+    ],
+    insights: [
+      "Os acidentes caíram de 89,6 mil (2017) para 72,5 mil (2025), mas as mortes não: a letalidade subiu de 7,0 para 8,3 mortos a cada 100 acidentes.",
+      "Transitar na contramão é a causa que mais mata (4.163 mortos, 37,4 a cada 100 acidentes), com um quarto do volume das causas mais frequentes.",
+      "Noite (11,5), pista simples (11,9) e área rural (11,0) têm mais que o dobro da letalidade de dia, pista dupla e área urbana.",
+      "O pico de mortes é domingo às 19h. Motociclistas são 32% dos óbitos, homens 82% e pedestres 15%.",
+    ],
+    challenges: [
+      {
+        title: "Ids em notação científica",
+        text: "Cinco ids redondos vinham como \"1e+05\" no CSV. Convertidos direto para inteiro, viravam nulos e quatro acidentes sumiam no dedupe. A camada silver converte via float.",
+      },
+      {
+        title: "Uma vítima, várias linhas",
+        text: "O arquivo de pessoas repete cada vítima para cada causa e tipo do acidente: 4,07 milhões de linhas para 1,51 milhão de pessoas. Contar linhas inflaria os óbitos; a silver mantém só a causa principal, e os óbitos batem com o arquivo de ocorrências.",
+      },
+      {
+        title: "Duas engines, um resultado",
+        text: "O notebook PySpark termina com uma célula que compara os totais com a versão em Polars e falha se houver qualquer diferença. No Databricks, os cinco totais conferiram.",
+      },
+    ],
+    disclaimer: "Dados públicos da PRF. Associações descritas não são relações de causa.",
   },
   {
     slug: "dashboard-vendas-streamlit",
