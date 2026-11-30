@@ -489,9 +489,9 @@ const all: Project[] = [
       { key: "rodovias-metodo", caption: "Pipeline e reconciliação Polars × Databricks" },
     ],
     insights: [
-      "Os acidentes caíram de 89,6 mil (2017) para 72,5 mil (2025), mas as mortes não: a letalidade subiu de 7,0 para 8,3 mortos a cada 100 acidentes.",
+      "Os acidentes registrados caíram de 89,6 mil (2017) para 72,5 mil (2025), mas as mortes quase não caíram (6.248 para 6.043): a letalidade subiu de 7,0 para 8,3 mortos a cada 100 acidentes.",
       "Transitar na contramão é a causa que mais mata (4.163 mortos, 37,4 a cada 100 acidentes), com um quarto do volume das causas mais frequentes.",
-      "Noite (11,5), pista simples (11,9) e área rural (11,0) têm mais que o dobro da letalidade de dia, pista dupla e área urbana.",
+      "Pista simples (11,9) e área rural (11,0) têm mais que o dobro da letalidade de pista dupla (5,2) e área urbana (4,9); a noite (11,5) tem quase o dobro da do dia (6,1).",
       "O pico de mortes é domingo às 19h. Motociclistas são 32% dos óbitos, homens 82% e pedestres 15%.",
     ],
     challenges: [
