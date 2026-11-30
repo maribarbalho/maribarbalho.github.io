@@ -7,6 +7,10 @@ name: Deploy GitHub Pages
 on:
   push:
     branches: [main]
+    # A automação que acorda os apps do Streamlit não afeta o site.
+    paths-ignore:
+      - "automacao/**"
+      - ".github/workflows/acordar-apps.yml"
   workflow_dispatch:
 
 permissions:
