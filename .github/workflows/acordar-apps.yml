@@ -1,0 +1,55 @@
+# Mantém acordados os apps do portfólio no Streamlit Community Cloud.
+# O Community Cloud põe um app para dormir após ~12 h sem acesso; rodar a cada 6 h
+# deixa margem para atrasos do agendador do GitHub. Detalhes em automacao/acordar-apps/README.md.
+name: Acordar apps do Streamlit
+
+on:
+  schedule:
+    - cron: "17 */6 * * *" # 00:17, 06:17, 12:17 e 18:17 UTC
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: acordar-apps
+  cancel-in-progress: false
+
+env:
+  PASTA: automacao/acordar-apps
+
+jobs:
+  acordar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          sparse-checkout: automacao/acordar-apps
+
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.13"
+          cache: pip
+          cache-dependency-path: ${{ env.PASTA }}/requirements.txt
+
+      - name: Instalar Playwright
+        run: pip install -r "$PASTA/requirements.txt"
+
+      - name: Cache do Chromium
+        id: cache-chromium
+        uses: actions/cache@v6
+        with:
+          path: ~/.cache/ms-playwright
+          key: chromium-${{ runner.os }}-${{ hashFiles(format('{0}/requirements.txt', env.PASTA)) }}
+
+      - name: Instalar Chromium
+        if: steps.cache-chromium.outputs.cache-hit != 'true'
+        run: python -m playwright install --with-deps chromium
+
+      - name: Dependências do sistema para o Chromium
+        if: steps.cache-chromium.outputs.cache-hit == 'true'
+        run: python -m playwright install-deps chromium
+
+      - name: Visitar e acordar os apps
+        run: python "$PASTA/acordar_apps.py"

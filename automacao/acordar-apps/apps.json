@@ -1,0 +1,14 @@
+{
+  "apps": [
+    {
+      "nome": "Auditoria do modelo de obesidade",
+      "url": "https://obesidade-modelo-preditivo-26ngqvzumexehsfeqsbkjm.streamlit.app/",
+      "repositorio": "maribarbalho/obesidade-modelo-preditivo"
+    },
+    {
+      "nome": "People Analytics",
+      "url": "https://people-analytics-rh.streamlit.app/",
+      "repositorio": "maribarbalho/dashboard-rh"
+    }
+  ]
+}
