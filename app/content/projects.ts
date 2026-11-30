@@ -64,8 +64,8 @@ const ORDER = [
   "pnad-covid-analytics",
   "acidentes-rodovias-federais",
   "match-candidatos-vagas",
-  // Ocultos temporariamente (em ajuste). Para voltar, é só descomentar:
-  // "dashboard-rh",
+  "dashboard-rh",
+  // Oculto temporariamente (em ajuste). Para voltar, é só descomentar:
   // "dashboard-vendas-streamlit",
 ];
 
@@ -207,22 +207,67 @@ const all: Project[] = [
   },
   {
     slug: "dashboard-rh",
-    title: "Dashboard de RH",
+    title: "People Analytics",
     category: "People Analytics · Python",
-    tools: ["Python", "Pandas", "Streamlit", "Plotly"],
+    track: "data",
+    format: "App em Streamlit",
+    tools: ["Python", "Pandas", "NumPy", "Streamlit", "Plotly", "pytest"],
     teaser:
-      "Aplicação interativa sobre a força de trabalho: quem trabalha, quem saiu, quanto se paga e como a equipe está distribuída.",
-    cover: null,
-    links: { github: "https://github.com/maribarbalho/dashboard-rh" },
+      "Turnover, custo da folha, equidade salarial ajustada e desempenho × salário numa base de 494 funcionários: os riscos não estavam onde o turnover sugeria.",
+    cover: "rh-visao",
+    links: {
+      demo: "https://people-analytics-rh.streamlit.app/",
+      github: "https://github.com/maribarbalho/dashboard-rh",
+    },
+    embed: false,
     context:
-      "Análise da força de trabalho de uma empresa a partir de uma planilha de funcionários, tratada em Pandas antes de virar indicadores e gráficos interativos.",
-    method: [
-      "Conversão de datas e cálculo de idade, tempo de casa e status (ativo ou desligado).",
-      "Extração de cidade e estado a partir do endereço com expressões regulares.",
-      "Três abas: Overview (indicadores), Gráficos e Dados Tratados, com download em CSV.",
-      "Mapa por estado, ativos x desligados, média salarial e tempo de casa por área, distribuição por gênero e nível e contratações por ano.",
+      "Evolução de um dashboard de RH feito em curso, com base fictícia de 494 funcionários (2000 a 2018). A primeira versão era descritiva, calculava idade e tempo de casa até a data de hoje e exibia um ranking de salários com nomes. Esta responde a perguntas de gestão de pessoas com métodos adequados e sem expor ninguém.",
+    questions: [
+      "Quanto a empresa perde de pessoas por ano, e em quais áreas e níveis?",
+      "Quanto custa a folha, somando impostos, benefícios, VT e VR?",
+      "Mulheres e homens no mesmo cargo ganham o mesmo?",
+      "A avaliação de desempenho se reflete no salário? Qual é o risco das férias acumuladas?",
     ],
-    pending: ["Capturas de tela da aplicação", "Principais insights"],
+    method: [
+      "Data de referência no fim da base (31/12/2018), e não a data de hoje, para idade e tempo de casa.",
+      "Turnover anual por headcount médio; custo mensal por componente; passivo de férias como estimativa de referência.",
+      "Equidade: diferença bruta e ajustada por regressão de log(salário) com nível, área, tempo de casa e idade, com intervalo por bootstrap.",
+      "Desempenho: correlação de Spearman entre avaliação e salário dentro de cada nível. Nome, endereço e foto ficam fora das análises e do CSV.",
+    ],
+    kpis: {
+      items: [
+        { value: "1,8%", label: "Turnover anual médio" },
+        { value: "R$ 3,98 mi", label: "Custo mensal dos ativos" },
+        { value: "+6,9%", label: "Salário feminino ajustado (IC 95%: +2,7% a +11,3%)" },
+        { value: "52%", label: "Ativos com mais de 30 dias de férias acumuladas" },
+      ],
+      note: "Base fictícia de material de curso: os números demonstram o método e não descrevem uma empresa real.",
+    },
+    shots: [
+      { key: "rh-visao", caption: "Indicadores principais" },
+      { key: "rh-turnover", caption: "Headcount, admissões e desligamentos" },
+    ],
+    insights: [
+      "O turnover é baixo (1,8% ao ano em média). Analistas e coordenadores saem mais que gerentes.",
+      "Mulheres ganham mais que homens em todos os níveis; ajustando por nível, área, tempo de casa e idade, a diferença é de +6,9%, com intervalo que não inclui zero.",
+      "Dentro de cada nível, avaliação e salário quase não se relacionam (Spearman entre −0,19 e +0,07): a política não remunera desempenho.",
+      "226 dos 432 ativos têm mais de 30 dias de férias acumuladas, um passivo de referência de R$ 4,24 milhões, mais que um mês de folha.",
+    ],
+    challenges: [
+      {
+        title: "A data de hoje como armadilha",
+        text: "Calcular idade e tempo de casa até hoje, numa base que termina em 2018, somava oito anos a todo mundo. A referência passou a ser o fim da base.",
+      },
+      {
+        title: "Diferença bruta × ajustada",
+        text: "A diferença bruta (+19%) mistura nível e área. A ajustada (+6,9%) compara pessoas equivalentes e vem com intervalo de confiança.",
+      },
+      {
+        title: "People Analytics sem expor pessoas",
+        text: "A versão anterior tinha um ranking de salários com nomes. Agora nenhum gráfico ou exportação mostra indivíduos.",
+      },
+    ],
+    disclaimer: "Base fictícia de material de curso. Os números demonstram o método.",
   },
   {
     slug: "operacoes-de-credito",
