@@ -2,13 +2,22 @@
   "apps": [
     {
       "nome": "Auditoria do modelo de obesidade",
+      "plataforma": "streamlit",
       "url": "https://obesidade-modelo-preditivo-26ngqvzumexehsfeqsbkjm.streamlit.app/",
       "repositorio": "maribarbalho/obesidade-modelo-preditivo"
     },
     {
       "nome": "People Analytics",
+      "plataforma": "streamlit",
       "url": "https://people-analytics-rh.streamlit.app/",
       "repositorio": "maribarbalho/dashboard-rh"
+    },
+    {
+      "nome": "Match candidato × vaga",
+      "plataforma": "huggingface",
+      "space": "marianabarbalho/match-candidatos-vagas",
+      "url": "https://huggingface.co/spaces/marianabarbalho/match-candidatos-vagas",
+      "repositorio": "maribarbalho/match-candidatos-vagas"
     }
   ]
 }

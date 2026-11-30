@@ -1,7 +1,8 @@
-# Mantém acordados os apps do portfólio no Streamlit Community Cloud.
-# O Community Cloud põe um app para dormir após ~12 h sem acesso; rodar a cada 6 h
-# deixa margem para atrasos do agendador do GitHub. Detalhes em automacao/acordar-apps/README.md.
-name: Acordar apps do Streamlit
+# Mantém acordados os apps do portfólio (Streamlit Community Cloud e Hugging Face Spaces).
+# O Streamlit põe um app para dormir após ~12 h sem acesso, e o Hugging Face gratuito
+# também hiberna Spaces ociosos; rodar a cada 6 h deixa margem para atrasos do agendador
+# do GitHub. Detalhes em automacao/acordar-apps/README.md.
+name: Acordar apps do portfólio
 
 on:
   schedule:
