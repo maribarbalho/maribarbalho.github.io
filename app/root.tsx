@@ -5,6 +5,7 @@ import { Header } from "./components/Header";
 import { Preloader } from "./components/Preloader";
 import { SmoothScroll } from "./components/SmoothScroll";
 import { profile } from "./content/profile";
+import { GOATCOUNTER_URL, useAnalytics } from "./lib/analytics";
 import { IntroProvider } from "./lib/intro";
 import "./styles/app.css";
 
@@ -43,6 +44,8 @@ export function Layout({ children }: { children: ReactNode }) {
         <script dangerouslySetInnerHTML={{ __html: bootScript }} />
         <Meta />
         <Links />
+        {/* Estatísticas de acesso (GoatCounter): sem cookies. Ver app/lib/analytics.ts. */}
+        <script data-goatcounter={GOATCOUNTER_URL} async src="https://gc.zgo.at/count.js" />
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
@@ -58,6 +61,7 @@ export function Layout({ children }: { children: ReactNode }) {
 }
 
 export default function App() {
+  useAnalytics();
   return (
     <IntroProvider>
       <a href="#conteudo" className="skip-link">

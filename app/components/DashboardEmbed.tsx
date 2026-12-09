@@ -34,6 +34,7 @@ export function DashboardEmbed({ project, className = "" }: Props) {
         <div className="absolute inset-0 grid place-items-center bg-gradient-to-t from-abyss/85 via-abyss/40 to-abyss/10">
           <button
             type="button"
+            data-gc-event={`dashboard-${project.slug}`}
             onClick={() => setOpen(true)}
             className="group inline-flex items-center gap-3 rounded-full bg-white px-5 py-3 font-semibold text-abyss shadow-[0_10px_40px_-10px_rgba(139,92,246,0.7)] transition-colors duration-300 hover:bg-ice focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-signal md:px-7 md:py-4 md:text-lg"
           >
