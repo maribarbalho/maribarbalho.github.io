@@ -55,6 +55,7 @@ export type Project = {
 
 // Ordem de exibição no site (a ordem do array abaixo não importa).
 const ORDER = [
+  "gta6-search-mode-brasil",
   "logistics-performance-analytics",
   "finance-flow-analytics",
   "analise-obesidade",
@@ -70,6 +71,80 @@ const ORDER = [
 ];
 
 const all: Project[] = [
+  {
+    slug: "gta6-search-mode-brasil",
+    title: "GTA VI Search Mode · Brasil",
+    category: "Business Intelligence · Entretenimento",
+    tools: ["Power BI", "Power Query (M)", "DAX", "Modelagem dimensional", "PBIP / TMDL"],
+    teaser:
+      "O interesse do Brasil por GTA VI, do primeiro trailer à estreia, medido com dados públicos do Google Trends, da Wikipédia, do YouTube e do calendário oficial da Rockstar Games.",
+    cover: "gta-home",
+    links: {
+      powerbi:
+        "https://app.powerbi.com/view?r=eyJrIjoiN2VjNDY3OTgtMmMwMS00ZDRmLWJlNzQtYjg5M2RiZjVmYmZhIiwidCI6IjY1OWNlMmI4LTA3MTQtNDE5OC04YzM4LWRjOWI2MGFhYmI1NyJ9",
+      github: "https://github.com/maribarbalho/gta6-search-mode-brasil",
+    },
+    context:
+      "Lançamentos muito aguardados geram picos de atenção, mas é difícil comparar esses picos entre si e entender o que o público procura em cada momento. O desafio foi juntar fontes públicas com escalas, granularidades e fusos diferentes, padronizá-las num modelo único e construir uma análise sem exageros causais, do primeiro trailer (dez/2023) às semanas seguintes à estreia (nov/2026).",
+    questions: [
+      "Qual foi o tamanho da semana da estreia em comparação com os trailers e com o maior pico anterior?",
+      "Por quanto tempo a atenção se manteve depois da estreia?",
+      "O assunto das buscas mudou de \"quando sai e quanto custa\" para \"como se joga\"?",
+      "Como a busca no Google e a leitura na Wikipédia variaram em torno de cada marco oficial da campanha?",
+      "Quais estados mais buscaram o jogo antes e depois da estreia?",
+    ],
+    method: [
+      "Coleta de dados públicos (Google Trends, Wikimedia Pageviews API, YouTube e Rockstar Newswire), com a URL de origem registrada em cada linha.",
+      "Power Query: leitura de CSV em UTF-8, tipagem, tabela de datas e uma regra de classificação dos termos de busca por palavras-chave.",
+      "Modelo dimensional enxuto: 9 tabelas de dados, 8 relacionamentos e 81 medidas DAX em pastas, sem tabelas de data automáticas.",
+      "DAX para índices semanais, múltiplos, janelas móveis em torno de eventos, rankings com RANKX/TOPN e textos e cartões que reagem aos filtros.",
+      "Tema próprio, navegação por botões, filtros sincronizados, três tooltips de página e projeto em PBIP/PBIR e TMDL.",
+      "Auditoria de dados, filtros e UX/UI com 17 achados classificados por severidade, todos tratados.",
+    ],
+    kpis: {
+      items: [
+        { value: "4,76×", label: "Semana da estreia sobre o maior pico anterior" },
+        { value: "28,7×", label: "Pico sobre a média semanal do período" },
+        { value: "11 / 7", label: "Índice de busca nas semanas dos trailers 1 e 2" },
+        { value: "375.494", label: "Leituras do artigo na Wikipédia em português" },
+        { value: "664 mi", label: "Visualizações dos 5 vídeos oficiais no YouTube" },
+        { value: "14 de 25", label: "Termos em alta após a estreia sobre personagens, lugares e missões (antes: 2)" },
+      ],
+      note: "Todo o histórico, sem filtros; coleta em 08/12/2026. O Google Trends publica índices relativos de 0 a 100 (100 = semana da estreia), não volumes de busca, e consultas diferentes não são somadas nem comparadas entre si.",
+    },
+    shots: [
+      { key: "gta-visao-geral", caption: "Visão geral" },
+      { key: "gta-buscas", caption: "Termos em alta e mudança de tema" },
+      { key: "gta-jornada", caption: "Jornada até a estreia" },
+      { key: "gta-posts", caption: "Busca e leitura em torno de cada post oficial" },
+    ],
+    insights: [
+      "Na semana da estreia (15 a 21/11/2026), a busca chegou a 4,76 vezes o maior pico anterior: nenhum trailer chegou perto.",
+      "A atenção não caiu de uma vez: a semana seguinte à estreia ainda marcou 64 no índice.",
+      "O assunto das buscas mudou de comprar para jogar: depois da estreia, 14 dos 25 termos em alta eram sobre personagens, lugares e missões, contra 2 de 25 antes.",
+      "Na Wikipédia, os 7 dias da estreia somaram 43.032 leituras, mais que as janelas dos trailers 1 (14.656) e 2 (12.812).",
+    ],
+    challenges: [
+      {
+        title: "Escalas relativas do Google Trends",
+        text: "Cada consulta reescala os dados de 0 a 100, e uma nova coleta mudou semanas antigas em 1 a 2 pontos. O histórico usa uma única consulta, consultas diferentes nunca dividem o mesmo eixo e valores \"<1\" viram 0,5 nas médias para não inflar o múltiplo do pico.",
+      },
+      {
+        title: "Datas e fusos",
+        text: "Os posts da Rockstar saem no horário dos EUA e a Wikipédia registra em UTC. A janela de leitura de cada post vai do dia anterior até 5 dias depois, para cobrir a diferença.",
+      },
+      {
+        title: "Posts complementares",
+        text: "Uma coluna calculada liga cada post publicado junto de um marco principal a esse marco, e os rankings deixam esses posts de fora para não disputarem com ele.",
+      },
+      {
+        title: "Interatividade além do nativo",
+        text: "O Power BI só tem hover em botões e formas: os cartões usam um botão transparente por cima para ganhar hover, e os textos de contexto mudam de cor quando há filtro ativo.",
+      },
+    ],
+    disclaimer:
+      "Projeto independente, de estudo e portfólio, sem vínculo com a Rockstar Games ou a Take-Two Interactive. Grand Theft Auto e as marcas relacionadas pertencem aos seus titulares. Dados públicos coletados em 08/12/2026.",
+  },
   {
     slug: "finance-flow-analytics",
     title: "Finance Flow",
