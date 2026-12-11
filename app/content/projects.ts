@@ -58,6 +58,7 @@ const ORDER = [
   "gta6-search-mode-brasil",
   "logistics-performance-analytics",
   "finance-flow-analytics",
+  "pix-no-brasil-3d",
   "analise-obesidade",
   "dashboard-vendas-power-bi",
   "operacoes-de-credito",
@@ -71,6 +72,77 @@ const ORDER = [
 ];
 
 const all: Project[] = [
+  {
+    slug: "pix-no-brasil-3d",
+    title: "Pix no Brasil em 3D",
+    category: "Business Intelligence · Meios de pagamento",
+    tools: ["Power BI", "DAX", "Python", "TypeScript", "Three.js", "Modelagem dimensional", "PBIP / TMDL"],
+    teaser:
+      "Os dados abertos do Pix viram uma cidade: cada região é um bairro, cada estado é um prédio e a altura mostra quantas transações aconteceram no mês, de nov/2020 a nov/2026.",
+    cover: "pix-executivo",
+    links: {
+      powerbi:
+        "https://app.powerbi.com/view?r=eyJrIjoiOGZkMGM4Y2ItM2ViNS00ZmNjLTk2ZjctOGMwN2YzMmQxMWFjIiwidCI6IjY1OWNlMmI4LTA3MTQtNDE5OC04YzM4LWRjOWI2MGFhYmI1NyJ9",
+      github: "https://github.com/maribarbalho/pix-no-brasil-3d",
+    },
+    context:
+      "Os dados abertos do Pix vêm em duas bases com recortes diferentes: uma traz município e perfil de quem paga e de quem recebe; a outra traz a natureza da transação (P2P, P2B, B2B) por região. O desafio foi juntar as duas sem dupla contagem e contar a evolução do Pix de forma visual, sem distorcer os números. Dados reais e públicos do Banco Central (API Olinda) e do IBGE (Projeções da População, revisão 2024), sem nenhum valor estimado ou preenchido.",
+    questions: [
+      "Quantas transações e quanto dinheiro o Pix movimentou em cada mês?",
+      "Quais estados usam mais Pix por habitante?",
+      "Quem paga quem: pessoas para pessoas, pessoas para empresas ou empresas entre si?",
+      "Como cada região evoluiu em 12 meses?",
+    ],
+    method: [
+      "Coleta incremental da API Olinda (BCB) e das projeções do IBGE em Python, com log de URL, horário, linhas e hash de cada arquivo.",
+      "Camadas bronze, silver e gold: consolidação por UF e mês, reconciliação dos totais mensais e 12 verificações de qualidade com análise exploratória.",
+      "Modelo estrela com fatos em granularidades diferentes (UF × mês, natureza × região × mês, Brasil × mês e UF × ano).",
+      "DAX para mês de referência dinâmico, troca de fonte conforme o filtro, ranking, crescimento em 12 meses, cores por medida e textos que mudam com o filtro.",
+      "Visual personalizado do Power BI em TypeScript e Three.js: maquete 3D com play e slider de meses, seleção cruzada, tooltips, teclado e alto contraste.",
+      "Projeto em PBIP/PBIR e TMDL, com páginas Cidade do Pix e Modo executivo e cinco páginas de dica com a metodologia de cada número.",
+    ],
+    kpis: {
+      items: [
+        { value: "7,28 bi", label: "Transações no mês" },
+        { value: "R$ 3,26 tri", label: "Valor movimentado" },
+        { value: "R$ 448", label: "Ticket médio" },
+        { value: "29,3", label: "Pix por habitante (pagadores pessoa física)" },
+        { value: "+12,6%", label: "Crescimento em 12 meses (quantidade)" },
+        { value: "46,3%", label: "Participação de pessoa → empresa (P2B) na quantidade" },
+      ],
+      note: "Referência: nov/2026, sem filtros. Sem filtro, os totais vêm da base de estatísticas do BCB; com filtro de região, UF ou perfil, vêm da base por município na visão do pagador. O Pix por habitante usa só pagadores pessoa física.",
+    },
+    shots: [
+      { key: "pix-executivo", caption: "Modo executivo" },
+      { key: "pix-cidade-3d", caption: "Protótipo da maquete 3D (fora do Power BI), com os dados de nov/2026" },
+    ],
+    insights: [
+      "Em nov/2026, o Pix teve 7,28 bilhões de transações e movimentou R$ 3,26 trilhões, com alta de 12,6% na quantidade em 12 meses.",
+      "Pagamentos de pessoas para empresas (P2B) já são 46,3% da quantidade de transações.",
+      "O Sudeste concentra a maior quantidade (3,03 bi), mas o maior uso por habitante está no Norte: Roraima lidera com 48,0 Pix por pessoa no mês.",
+      "O Sul teve a maior alta em 12 meses entre as regiões: +32,6%.",
+    ],
+    challenges: [
+      {
+        title: "Dupla contagem geográfica",
+        text: "Pagador e recebedor contam a mesma transação. Somar as duas visões dobraria o volume, então prédios, regiões e rankings usam só a visão do pagador.",
+      },
+      {
+        title: "Duas bases que não fecham 100%",
+        text: "Em 69 de 73 meses, a soma por município bate com o total nacional (diferença abaixo de 0,1%). Em 4 meses fica de 3% a 6% abaixo; os dados ficaram como publicados, com aviso no tooltip e na leitura do mês.",
+      },
+      {
+        title: "Natureza só por região",
+        text: "O BCB não publica P2P, P2B e B2B por estado nem por perfil. O bloco \"Quem paga quem\" responde ao filtro de região, mas não ao de perfil, e isso está dito na dica do visual.",
+      },
+      {
+        title: "Animação sem travar o relatório",
+        text: "O play roda dentro do visual 3D. Só ao pausar ou soltar o slider o mês vira filtro da página, e durante o play esse filtro é enviado no máximo uma vez por segundo.",
+      },
+    ],
+    disclaimer:
+      "Dados abertos do Banco Central do Brasil (Estatísticas do Pix, licença ODbL) e do IBGE (Projeções da População, revisão 2024), de nov/2020 a nov/2026.",
+  },
   {
     slug: "gta6-search-mode-brasil",
     title: "GTA VI Search Mode · Brasil",
