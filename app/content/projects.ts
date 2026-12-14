@@ -79,7 +79,7 @@ const all: Project[] = [
     tools: ["Power BI", "DAX", "Python", "TypeScript", "Three.js", "Modelagem dimensional", "PBIP / TMDL"],
     teaser:
       "Os dados abertos do Pix viram uma cidade: cada região é um bairro, cada estado é um prédio e a altura mostra quantas transações aconteceram no mês, de nov/2020 a nov/2026.",
-    cover: "pix-executivo",
+    cover: "pix-cidade",
     links: {
       powerbi:
         "https://app.powerbi.com/view?r=eyJrIjoiOGZkMGM4Y2ItM2ViNS00ZmNjLTk2ZjctOGMwN2YzMmQxMWFjIiwidCI6IjY1OWNlMmI4LTA3MTQtNDE5OC04YzM4LWRjOWI2MGFhYmI1NyJ9",
@@ -113,8 +113,9 @@ const all: Project[] = [
       note: "Referência: nov/2026, sem filtros. Sem filtro, os totais vêm da base de estatísticas do BCB; com filtro de região, UF ou perfil, vêm da base por município na visão do pagador. O Pix por habitante usa só pagadores pessoa física.",
     },
     shots: [
+      { key: "pix-cidade", caption: "Cidade do Pix: maquete 3D com play e filtros de região e de quem paga" },
+      { key: "pix-cidade-3d", caption: "Maquete 3D em nov/2026: a altura do prédio é a quantidade de transações e a cor é o Pix por habitante" },
       { key: "pix-executivo", caption: "Modo executivo" },
-      { key: "pix-cidade-3d", caption: "Protótipo da maquete 3D (fora do Power BI), com os dados de nov/2026" },
     ],
     insights: [
       "Em nov/2026, o Pix teve 7,28 bilhões de transações e movimentou R$ 3,26 trilhões, com alta de 12,6% na quantidade em 12 meses.",
