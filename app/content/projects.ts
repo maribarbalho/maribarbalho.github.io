@@ -120,7 +120,7 @@ const all: Project[] = [
     insights: [
       "Em nov/2026, o Pix teve 7,28 bilhões de transações e movimentou R$ 3,26 trilhões, com alta de 12,6% na quantidade em 12 meses.",
       "Pagamentos de pessoas para empresas (P2B) já são 46,3% da quantidade de transações.",
-      "O Sudeste concentra a maior quantidade (3,03 bi), mas o maior uso por habitante está no Norte: Roraima lidera com 48,0 Pix por pessoa no mês.",
+      "O Sudeste concentra a maior quantidade (3,03 bi), mas o maior uso por habitante está no Norte: Roraima lidera com 48,0 Pix por habitante no mês.",
       "O Sul teve a maior alta em 12 meses entre as regiões: +32,6%.",
     ],
     challenges: [
